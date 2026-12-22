@@ -1,0 +1,151 @@
+@font-face {
+  font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+}
+/* The conventional version: centred hero, big screenshot, alternating features. Same pinned palette. */
+:root {
+  --black: #000; --raise: #0b0d10; --line: #1d2228; --text: #f3f6f8; --soft: #9aa6b2; --turq: #06cafc;
+  /* the logo's own gradient, sampled from the artwork: aqua at the top to deep blue at the bottom */
+  --grad: linear-gradient(180deg, #40fbfd, #06cafc 55%, #0a8ffb);
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: #2a3038 var(--black); }
+body { margin: 0; font: 400 1.125rem/1.6 "Anek Latin", system-ui, sans-serif; color: var(--text); background: var(--black); }
+::selection { background: var(--turq); color: var(--black); }
+:focus-visible { outline: 2px solid var(--turq); outline-offset: 3px; border-radius: 6px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; }
+b { font-weight: 650; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--turq); color: var(--black); padding: .5rem 1rem; }
+.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.wrap > * { min-width: 0; }
+h1, h2 { font-weight: 680; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h3 { font-size: 1.3rem; font-weight: 650; }
+.sub { color: var(--soft); font-size: 1.25rem; line-height: 1.5; max-width: 58ch; }
+.meta { color: var(--soft); font-size: .95rem; }
+
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.4rem; border-radius: 10px;
+  background: #25c5fc; color: var(--black); font-weight: 650;   /* midway between the gradient's two ends */ font-size: 1.1rem; line-height: 1.2; text-decoration: none;
+  transition: background .2s var(--ease); }
+.btn:hover { background: #fff; color: var(--black); }
+.btn svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.small { padding: .5rem .95rem; font-size: 1rem; border-radius: 8px; }
+.quiet { color: var(--text); text-decoration: none; font-weight: 600; }
+.quiet::after { content: " →"; color: var(--turq); }
+.quiet:hover { color: var(--turq); }
+
+/* nav */
+.top { position: sticky; top: 0; z-index: 5; background: var(--black); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 2rem; height: 4.5rem; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 720; font-size: 1.5rem; letter-spacing: .01em; text-decoration: none; }
+.links { display: flex; gap: 1.6rem; margin-left: auto; font-size: 1rem; }
+.links a { text-decoration: none; color: var(--soft); }
+.links a:hover { color: var(--text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center;
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.pitch { display: grid; gap: 1.4rem; justify-items: start; }
+.hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.4rem); max-width: 16ch; }
+.hero .sub { max-width: 50ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: .4rem; }
+/* the kolam, drawn the way one is made: the dots set out one by one, then the lines grow from the centre outwards (--d per path) */
+.kolam svg { width: 100%; max-height: 32rem; overflow: visible; }
+.k-lines path { fill: none; stroke: url(#kg); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1;
+  animation: draw .9s var(--d, 0s) cubic-bezier(.45, 0, .2, 1) both; }
+/* the bands fill in after every outline is drawn */
+.k-lines path.fill { fill: url(#kg); stroke: none; animation: show .6s 2.2s both; }
+/* the K and the petal drops: outlined first, then filled */
+.k-lines path.letter { fill: url(#kg); animation: draw .9s var(--d, 0s) cubic-bezier(.45, 0, .2, 1) both, fill-k .5s calc(var(--d, 0s) + .6s) both; }
+@keyframes fill-k { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+.k-lines path.dot { fill: var(--text); stroke: none; transform-box: fill-box; transform-origin: center;
+  animation: place .3s var(--d, 0s) cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes place { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+.kolam figcaption { color: var(--soft); font-size: .95rem; line-height: 1.5; max-width: 40ch; margin: 1rem auto 0; text-align: center; }
+.hero-shot img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .9); }
+
+/* features */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center;
+  padding-block: clamp(5rem, 11vw, 9rem) 0; }
+.feature.flip .copy { order: 2; }
+.copy { display: grid; gap: 1.1rem; justify-items: start; }
+.copy p { color: var(--soft); max-width: 50ch; }
+.copy .note { font-size: 1rem; }
+.panel { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
+.panel figcaption { color: var(--soft); font-size: 1rem; margin-top: 1rem; min-height: 3.2em; }
+#cmd { display: flex; align-items: center; gap: .8rem; width: 100%; margin-top: .4rem; padding: 0 1rem; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--raise); font-family: var(--mono); }
+#cmd label { font-family: "Anek Latin", sans-serif; color: var(--soft); font-size: 1rem; }
+#cmd input { flex: 1; min-width: 0; width: 100%; border: 0; padding: .85rem 0; font: 1.05rem var(--mono); color: var(--text); background: none;
+  text-transform: uppercase; caret-color: var(--turq); outline: 0; }
+#cmd:focus-within { border-color: var(--turq); }
+#cmd input::placeholder { color: var(--soft); text-transform: none; }
+.keys { display: flex; flex-wrap: wrap; gap: .45rem; }
+.keys button { min-width: 3rem; min-height: 2.6rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raise);
+  color: var(--text); font: 600 .95rem var(--mono); cursor: pointer; }
+.keys button:hover { border-color: #3a434d; }
+.keys button[aria-pressed=true] { background: var(--grad); border-color: var(--turq); color: var(--black); }
+#demo, #plate { display: block; width: 100%; }
+#demo * { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#demo .was { stroke: #56616d; stroke-dasharray: 5 6; stroke-width: 1.8; }
+#demo .new { stroke: var(--turq); stroke-width: 3.2; }
+#demo .draw { stroke-dasharray: 1; animation: draw .8s var(--ease) both; }
+#demo text { fill: var(--turq); stroke: none; font: 600 18px var(--mono); }
+#said b { color: var(--text); font-family: var(--mono); }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ask { background: #14181d; border-radius: 10px; padding: .7rem 1rem; font-size: 1rem; margin-bottom: 1rem; min-height: 4.2em; }
+#plate path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#plate .geo path { stroke: var(--text); stroke-width: 2.4; }
+#plate .dim path { stroke: var(--turq); stroke-width: 1.3; }
+#plate text { fill: var(--turq); font: 600 15px "Anek Latin", sans-serif; text-anchor: middle; }
+#plate text.left { text-anchor: start; }
+.ai.wait #plate path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ai.wait #plate text { opacity: 0; }
+.ai.play #plate path { stroke-dasharray: 1; animation: draw 1s var(--ease) both; }
+.ai.play #plate .dim path { animation-delay: 1.1s; }
+.ai.play #plate text { animation: show .5s 1.8s both; }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+
+/* dwg */
+.dwg, .looks { padding-top: clamp(5rem, 11vw, 9rem); display: grid; gap: 1.2rem; }
+.versions { list-style: none; padding: 0; display: flex; justify-content: space-between; gap: .5rem; margin: 1.5rem 0;
+  font-size: clamp(1.3rem, 4.6vw, 3.6rem); font-weight: 300; font-stretch: 80%; color: var(--turq); font-variant-numeric: tabular-nums; }
+.versions li { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.facts { display: grid; grid-template-columns: minmax(0, 60ch); gap: 2rem; }
+.facts p { color: var(--soft); border-top: 1px solid var(--line); padding-top: 1rem; font-size: 1.05rem; }
+.facts b { display: block; color: var(--text); margin-bottom: .3rem; }
+
+/* looks */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+.pair img { border-radius: 12px; border: 1px solid var(--line); }
+.pair figcaption { color: var(--soft); font-size: 1rem; margin-top: .7rem; }
+
+/* download + licence */
+.end { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; padding-block: clamp(5rem, 11vw, 9rem); }
+.get-box { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid; gap: 1rem; justify-items: start; align-content: start; }
+.get-box .btn { margin-block: .5rem; }
+.licence { border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.75rem, 4vw, 3rem); display: grid; gap: 1rem; align-content: start; }
+.licence ol { padding-left: 1.2rem; display: grid; gap: .8rem; color: var(--soft); font-size: 1.05rem; }
+.licence li::marker { color: var(--turq); font-weight: 650; }
+.foot { display: flex; justify-content: space-between; gap: 1rem; padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .bar .btn { margin-left: auto; }
+  .hero, .feature, .end, .pair, .facts { grid-template-columns: minmax(0, 1fr); }
+  .kolam svg { max-height: 18rem; }
+  .feature.flip .copy { order: 0; }
+  .feature { padding-top: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
