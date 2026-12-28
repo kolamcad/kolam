@@ -141,6 +141,8 @@ h3 { font-size: 1.3rem; font-weight: 650; }
   .links { display: none; }
   .bar .btn { margin-left: auto; }
   .hero, .feature, .end, .pair, .facts { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 2rem; }
+  .kolam { order: -1; }   /* the drawing comes first, then the text */
   .kolam svg { max-height: 18rem; }
   .feature.flip .copy { order: 0; }
   .feature { padding-top: 4.5rem; }
